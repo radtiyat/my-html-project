@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU Graduate Landscape — ภาพรวมนักศึกษาบัณฑิตศึกษา (Concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2a5c; --navy-2:#183b7a; --blue:#1d4a9b; --gold:#b8892b; --gold-soft:#f6edd8;
+    --ink:#1b2437; --muted:#5b6578; --line:#e3e8f0; --bg:#f3f6fb; --card:#fff;
+    --green:#1f7a4d; --green-bg:#e4f4ea; --amber:#8a5a00; --amber-bg:#fdf1d6;
+    --red:#a8322d; --red-bg:#fbe4e2; --sky:#2b5fae; --sky-bg:#e5edf9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Sarabun',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  button,select,input{font:inherit;color:inherit}
+  .app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+
+  /* Sidebar */
+  aside{background:linear-gradient(180deg,var(--navy) 0%,#0b2149 100%);color:#e8eefb;padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
+  .brand{display:flex;gap:10px;align-items:center;padding:4px 6px 18px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:8px}
+  .logo{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#f3d58a,#b8892b);display:grid;place-items:center;color:var(--navy);font-weight:700}
+  .brand b{display:block;font-size:15px;letter-spacing:.3px}
+  .brand small{color:#e2c27a;font-size:11px;letter-spacing:1.2px}
+  .nav-h{font-size:12px;color:#c3cde3;margin:14px 8px 4px;letter-spacing:.4px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:#e8eefb;text-decoration:none;font-size:14.5px}
+  .nav a::before{content:"◇";color:#d9b765;font-size:12px}
+  .nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.08);outline:none}
+  .nav a[aria-current="page"]{background:#21458a;box-shadow:inset 3px 0 0 #e2c27a;font-weight:600}
+  .nav a[aria-current="page"]::before{content:"◆"}
+  .side-note{margin-top:auto;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px;font-size:12.5px;color:#d6def0}
+  .side-note .pill{display:inline-block;background:rgba(226,194,122,.18);color:#f0d48f;border-radius:99px;padding:2px 8px;font-size:11px;margin-bottom:6px}
+
+  /* Main */
+  main{padding:0 28px 28px;min-width:0}
+  .topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+  .crumb{font-size:13.5px;color:var(--muted);margin-right:auto}
+  .crumb b{color:var(--navy)}
+  .topbar select,.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-size:14px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:none;padding:7px 14px;cursor:pointer;font-size:14px}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .btn{cursor:pointer}
+  .btn:focus-visible,.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7aa2e8;outline-offset:1px}
+  .avatar{width:34px;height:34px;border-radius:50%;background:#dfe6f3;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--navy)}
+
+  .notice{margin:16px 0 12px;background:#fff8e6;border:1px solid #f0dca8;color:#6b4c00;border-radius:10px;padding:8px 12px;font-size:13px}
+  .hero{background:linear-gradient(120deg,var(--navy-2),var(--navy));color:#fff;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-80px;width:340px;height:340px;border:2px solid rgba(226,194,122,.35);border-radius:50%}
+  .hero small{color:#e9cd86;letter-spacing:1.5px;font-size:12px;font-weight:600}
+  .hero h1{margin:6px 0 4px;font-size:28px;line-height:1.25}
+  .hero p{margin:0;color:#dbe4f6;font-size:14.5px}
+  .hero .scope{text-align:right;font-size:13px;color:#dbe4f6;z-index:1}
+  .hero .scope b{display:block;color:#fff;font-size:16px;margin-top:2px}
+  .chip{display:inline-block;margin-top:8px;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:3px 10px;font-size:12.5px}
+
+  h2.sec{display:flex;align-items:center;gap:10px;font-size:20px;margin:24px 0 2px;color:var(--navy)}
+  h2.sec .badge{font-size:12px;background:#e6ecf7;color:var(--navy);border-radius:99px;padding:2px 10px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+
+  .grid{display:grid;gap:16px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+  .card h3{margin:0;font-size:16px;color:var(--navy)}
+  .card .cap{font-size:12.5px;color:var(--muted);margin:2px 0 12px}
+  .kpi .lbl{font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+  .kpi .val{font-size:34px;font-weight:700;color:var(--navy);margin:6px 0 0;line-height:1.1}
+  .kpi .foot{font-size:12.5px;color:var(--muted)}
+  .kpi .delta{font-weight:600}
+  .up{color:var(--green)} .down{color:var(--red)}
+
+  .row3{grid-template-columns:1.05fr 1.35fr 1fr}
+  .row2{grid-template-columns:1.5fr 1fr}
+
+  /* Pipeline */
+  .stage{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:10px;margin:8px 0;font-size:13.5px}
+  .bar{height:20px;background:#eef2f8;border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#5b84cc);border-radius:6px;transition:width .5s}
+  .bar i.warn{background:linear-gradient(90deg,#c9922d,#e3b863)}
+  .stage .n{text-align:right;font-weight:600;color:var(--navy)}
+
+  /* Chart */
+  .legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
+  svg text{font-family:inherit}
+
+  /* Signals */
+  .sig{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .sig:last-child{border-bottom:0}
+  .sig .ic{flex:0 0 34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:700}
+  .sig b{display:block;font-size:14px}
+  .sig small{color:var(--muted);font-size:12.5px}
+  .ic.r{background:var(--red-bg);color:var(--red)} .ic.a{background:var(--amber-bg);color:var(--amber)} .ic.s{background:var(--sky-bg);color:var(--sky)}
+
+  /* Table */
+  .tbl-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .tbl-tools input,.tbl-tools select{border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13.5px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--muted);font-weight:500;font-size:12.5px;padding:8px 6px;border-bottom:1px solid var(--line)}
+  td{padding:9px 6px;border-bottom:1px solid #eef1f6;vertical-align:top}
+  td small{color:var(--muted);display:block}
+  .tag{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+  .t-g{background:var(--green-bg);color:var(--green)} .t-a{background:var(--amber-bg);color:var(--amber)}
+  .t-r{background:var(--red-bg);color:var(--red)} .t-s{background:var(--sky-bg);color:var(--sky)}
+  .empty{color:var(--muted);text-align:center;padding:20px}
+
+  /* Advisor load */
+  .adv{margin:10px 0}
+  .adv .top{display:flex;justify-content:space-between;font-size:13.5px}
+  .adv .meter{height:8px;background:#eef2f8;border-radius:5px;margin-top:5px;overflow:hidden;position:relative}
+  .adv .meter i{display:block;height:100%;background:var(--gold)}
+  .adv .meter i.over{background:#c2453f}
+
+  /* Portfolio quadrants */
+  .quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .q{border-radius:10px;padding:10px 12px}
+  .q b{font-size:26px;display:block}
+  .q span{font-size:13px;font-weight:600;display:block}
+  .q small{font-size:12px;opacity:.85}
+  .q1{background:var(--green-bg);color:var(--green)} .q2{background:var(--sky-bg);color:var(--sky)}
+  .q3{background:var(--amber-bg);color:var(--amber)} .q4{background:var(--red-bg);color:var(--red)}
+
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;background:var(--gold-soft);border:1px solid #ead8ad;border-radius:14px;padding:16px;margin-top:16px}
+  .flow h3{grid-column:1/-1;margin:0 0 4px;color:var(--navy);font-size:16px}
+  .fbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+  .fbox b{display:block;color:var(--navy)}
+  .fbox small{color:var(--muted)}
+  .fbox.on{background:var(--navy);color:#fff}.fbox.on b{color:#fff}.fbox.on small{color:#dbe4f6}
+  .arr{color:var(--gold);font-weight:700;font-size:20px}
+  footer{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:18px}
+
+  @media (max-width:1150px){.row3{grid-template-columns:1fr 1fr}.row3>.card:nth-child(2){grid-column:1/-1;order:-1}.kpis{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}}
+  @media (max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}.row3,.kpis{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arr{transform:rotate(90deg);justify-self:center}.hero{flex-direction:column}.hero .scope{text-align:left}main{padding:0 14px 20px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside aria-label="เมนูหลัก">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">MU</div>
+      <div><b>MU GRADUATE LANDSCAPE</b><small>GRADUATE INTELLIGENCE</small></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-h">ภาพรวมบัณฑิตศึกษา</div>
+      <a href="#overview" aria-current="page">ภาพรวมนักศึกษา</a>
+      <a href="#admission">รับเข้าและคงอยู่</a>
+      <a href="#pipeline">ความก้าวหน้าวิทยานิพนธ์</a>
+      <div class="nav-h">วิเคราะห์คุณภาพ</div>
+      <a href="#publication">ผลงานตีพิมพ์ / เผยแพร่</a>
+      <a href="#advisor">อาจารย์ที่ปรึกษาและภาระงาน</a>
+      <a href="#outcome">ระยะเวลาสำเร็จการศึกษา</a>
+      <div class="nav-h">การกำกับติดตาม</div>
+      <a href="#watch">นักศึกษาที่ควรติดตาม</a>
+      <a href="#flow">แหล่งข้อมูลและคุณภาพ</a>
+    </nav>
+    <div class="side-note">
+      <span class="pill">AI INSIGHT · HUMAN DECISION</span>
+      <div><b>สิทธิ์การเข้าถึง</b></div>
+      <div>มุมมองตัวอย่าง: ผู้บริหารบัณฑิตศึกษา</div>
+      <div style="color:#e2c27a;margin-top:4px">◆ ขอบเขตข้อมูลตามบทบาท</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="crumb">บัณฑิตศึกษา › <b>Graduate overview</b></div>
+      <div class="seg" role="group" aria-label="ระดับการศึกษา" id="levelSeg">
+        <button aria-pressed="true" data-level="all">ทั้งหมด</button>
+        <button aria-pressed="false" data-level="ms">ปริญญาโท</button>
+        <button aria-pressed="false" data-level="phd">ปริญญาเอก</button>
+      </div>
+      <label class="sr" for="grp" style="position:absolute;left:-9999px">กลุ่มสาขา</label>
+      <select id="grp">
+        <option value="all">ทุกกลุ่มสาขา</option>
+        <option value="health">วิทยาศาสตร์สุขภาพ</option>
+        <option value="sci">วิทยาศาสตร์และเทคโนโลยี</option>
+        <option value="soc">สังคมศาสตร์และมนุษยศาสตร์</option>
+      </select>
+      <label for="yr" style="position:absolute;left:-9999px">ปีการศึกษา</label>
+      <select id="yr"><option>ปีการศึกษา 2569</option><option>ปีการศึกษา 2568</option></select>
+      <button class="btn" id="howBtn" aria-expanded="false" aria-controls="howBox">ⓘ วิธีอ่านข้อมูล</button>
+      <div class="avatar" aria-label="ผู้ใช้">ผบ</div>
+    </div>
+
+    <div class="notice" id="howBox">✧ <b>CONCEPT MOCK-UP</b> · ต้นแบบ UX/UI สำหรับนักศึกษาปริญญาโท/เอก · ตัวเลขทั้งหมดเป็นข้อมูลสมมติ ไม่ใช่ข้อมูลจริง ·
+      <span id="howMore" hidden>เลือกระดับ (โท/เอก) และกลุ่มสาขาด้านบน ทุกการ์ดจะคำนวณใหม่ · "เกินแผน" = ใช้เวลาเกินกว่าแผนการศึกษาปกติ (โท 2 ปี / เอก 3–4 ปี)</span></div>
+
+    <section class="hero" id="overview">
+      <div>
+        <small>MAHIDOL UNIVERSITY · GRADUATE INTELLIGENCE</small>
+        <h1>เห็นเส้นทางนักศึกษาบัณฑิตศึกษา ตั้งแต่รับเข้าจนสำเร็จ</h1>
+        <p>เชื่อมข้อมูลนักศึกษาปริญญาโท–เอก ความก้าวหน้าวิทยานิพนธ์ ผลงานตีพิมพ์ และอาจารย์ที่ปรึกษา เพื่อช่วยตัดสินใจได้เร็วขึ้น</p>
+      </div>
+      <div class="scope">ขอบเขตข้อมูล<b id="scopeTxt">ทุกระดับ · 3 กลุ่มสาขา</b><span class="chip">8 ส่วนการติดตาม</span></div>
+    </section>
+
+    <h2 class="sec">ภาพรวมนักศึกษาบัณฑิตศึกษา <span class="badge">2569</span></h2>
+    <p class="sub">ตัวอย่างการมองข้อมูลระดับมหาวิทยาลัย · ไม่ใช่ข้อมูลจริง</p>
+    <div class="grid kpis" id="kpis"></div>
+
+    <div class="grid row3" style="margin-top:16px">
+      <div class="card" id="pipeline">
+        <h3>ความก้าวหน้าตามขั้นวิทยานิพนธ์</h3>
+        <p class="cap">จำนวนนักศึกษาปัจจุบันที่อยู่ในแต่ละขั้น</p>
+        <div id="stages"></div>
+        <p class="cap" style="margin:10px 0 0" id="stageNote"></p>
+      </div>
+      <div class="card" id="admission">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+          <div><h3>แนวโน้มรับเข้า · คงอยู่ · สำเร็จการศึกษา</h3><p class="cap">5 ปีการศึกษาล่าสุด · ข้อมูลสมมติ</p></div>
+        </div>
+        <div id="chart" role="img" aria-label="กราฟแนวโน้ม"></div>
+        <div class="legend">
+          <span style="--c:#1d4a9b">ผู้สมัคร</span><span style="--c:#b8892b">รับเข้า</span><span style="--c:#1f7a4d">สำเร็จการศึกษา</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>สัญญาณที่ควรทบทวน</h3>
+        <p class="cap">ประเด็นที่ระบบตรวจพบจากข้อมูลตัวอย่าง</p>
+        <div id="signals"></div>
+      </div>
+    </div>
+
+    <div class="grid row3" style="margin-top:16px">
+      <div class="card" id="publication">
+        <h3>สุขภาพหลักสูตรบัณฑิตศึกษา</h3>
+        <p class="cap">จัด 4 กลุ่มจาก อัตราสำเร็จตามแผน × ความต้องการ (ผู้สมัคร)</p>
+        <div class="quad" id="quad"></div>
+      </div>
+      <div class="card" id="outcome">
+        <h3>ผลงานตีพิมพ์ / เผยแพร่ เพื่อสำเร็จการศึกษา</h3>
+        <p class="cap">สถานะเงื่อนไขการเผยแพร่ของนักศึกษาที่อยู่ขั้นท้าย</p>
+        <div id="pubs"></div>
+      </div>
+      <div class="card" id="advisor">
+        <h3>ภาระอาจารย์ที่ปรึกษาวิทยานิพนธ์</h3>
+        <p class="cap">จำนวนนักศึกษาในความดูแล เทียบเกณฑ์ตัวอย่าง (เส้นขีด)</p>
+        <div id="advisors"></div>
+      </div>
+    </div>
+
+    <div class="card" id="watch" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div><h3>นักศึกษาที่ควรติดตาม</h3><p class="cap">ตัวอย่างรายชื่อ (ไม่ระบุตัวตน) · เรียงตามระดับความเสี่ยง</p></div>
+        <div class="tbl-tools">
+          <label for="q" style="position:absolute;left:-9999px">ค้นหา</label>
+          <input id="q" type="search" placeholder="ค้นหารหัส / หลักสูตร…">
+          <label for="risk" style="position:absolute;left:-9999px">ระดับความเสี่ยง</label>
+          <select id="risk"><option value="all">ทุกระดับความเสี่ยง</option><option value="r">สูง</option><option value="a">ปานกลาง</option><option value="g">ตามแผน</option></select>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>รหัส / หลักสูตร</th><th>ระดับ</th><th>ปีที่</th><th>ขั้นปัจจุบัน</th><th>ผลงานเผยแพร่</th><th>สถานะ</th><th>ข้อเสนอถัดไป</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="cap" id="tblCount" style="margin:8px 0 0"></p>
+    </div>
+
+    <section class="flow" id="flow">
+      <h3>ข้อมูลเชื่อมสู่การตัดสินใจ</h3>
+      <div class="fbox"><b>ข้อมูล (Data)</b><small>ทะเบียน · GRAS · ผลสอบ QE/โครงร่าง · ผลงานตีพิมพ์</small></div>
+      <div class="arr" aria-hidden="true">›</div>
+      <div class="fbox on"><b>สารสนเทศ (Insight)</b><small>ความก้าวหน้า · ความเสี่ยงล่าช้า · ภาระที่ปรึกษา</small></div>
+      <div class="arr" aria-hidden="true">›</div>
+      <div class="fbox"><b>การตัดสินใจ (Decision)</b><small>ทุน · เร่งรัดติดตาม · ปรับหลักสูตร · จัดสรรอาจารย์</small></div>
+    </section>
+    <footer><span>ต้นแบบเพื่อการออกแบบ · ไม่แสดงข้อมูลจริง</span><span>MU GRADUATE LANDSCAPE</span></footer>
+  </main>
+</div>
+
+<script>
+/* ---------- ข้อมูลสมมติ (แทนที่ด้วยข้อมูลจริงจาก Sheet/API ภายหลัง) ---------- */
+const GROUPS = {health:"วิทยาศาสตร์สุขภาพ", sci:"วิทยาศาสตร์และเทคโนโลยี", soc:"สังคมศาสตร์และมนุษยศาสตร์"};
+const GW = {health:.42, sci:.33, soc:.25};           // สัดส่วนนักศึกษาแต่ละกลุ่ม
+const BASE = {
+  ms:  {students:5240, ontime:.71, years:2.6, pubReady:.78, ratio:4.1,
+        stages:[["รายวิชา",1980],["สอบโครงร่าง",1120],["ดำเนินวิจัย",1310],["สอบป้องกัน",420],["รอเผยแพร่/จบ",410]],
+        trend:{app:[6100,5900,5650,5520,5380], adm:[2150,2080,2010,1960,1900], grad:[1580,1610,1650,1700,1720]},
+        quad:[18,22,14,9]},
+  phd: {students:2180, ontime:.58, years:4.7, pubReady:.64, ratio:2.7,
+        stages:[["รายวิชา",420],["สอบวัดคุณสมบัติ (QE)",310],["สอบโครงร่าง",360],["ดำเนินวิจัย",720],["สอบป้องกัน",170],["รอตีพิมพ์/จบ",200]],
+        trend:{app:[1320,1280,1260,1210,1190], adm:[560,540,530,510,500], grad:[330,345,360,372,388]},
+        quad:[9,14,11,6]}
+};
+const YEARS = [2565,2566,2567,2568,2569];
+const PROGS = {
+  health:["ชีวเวชศาสตร์","สาธารณสุขศาสตร์","พยาบาลศาสตร์","เภสัชวิทยา","โภชนศาสตร์"],
+  sci:["วิศวกรรมชีวการแพทย์","วิทยาการคอมพิวเตอร์","เทคโนโลยีชีวภาพ","เคมี","วิทยาศาสตร์สิ่งแวดล้อม"],
+  soc:["การจัดการ","ภาษาศาสตร์","ประชากรศึกษา","การศึกษา","สิทธิมนุษยชน"]
+};
+
+// pseudo-random แบบกำหนดผลได้ เพื่อให้ตัวอย่างคงที่ทุกครั้งที่เปิด
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const STUDENTS = [];
+for (let i = 0; i < 60; i++) {
+  const lv = rnd() < .62 ? "ms" : "phd";
+  const g = ["health","sci","soc"][Math.floor(rnd()*3)];
+  const plan = lv === "ms" ? 2 : 4;
+  const yr = 1 + Math.floor(rnd() * (lv === "ms" ? 4 : 6));
+  const st = BASE[lv].stages;
+  const si = Math.min(st.length - 1, Math.floor((yr / (plan + 1)) * st.length * (0.55 + rnd() * .6)));
+  const pub = si >= st.length - 2 ? (rnd() < .5 ? "ผ่านแล้ว" : rnd() < .6 ? "รอตอบรับ" : "ยังไม่ส่ง") : "—";
+  let risk = "g";
+  if (yr > plan + 1 || (yr > plan && si < st.length - 2)) risk = "r";
+  else if (yr >= plan && si < st.length - 1 || pub === "ยังไม่ส่ง") risk = "a";
+  STUDENTS.push({id:"6"+(9-Math.min(yr,8))+(lv==="ms"?"37":"38")+String(1000+i*37).slice(-4),
+    lv, g, prog:PROGS[g][Math.floor(rnd()*5)], yr, plan, stage:st[si][0], si, pub, risk});
+}
+
+/* ---------- สถานะตัวกรอง ---------- */
+const state = {level:"all", grp:"all", q:"", risk:"all"};
+const fmt = n => Math.round(n).toLocaleString("th-TH");
+const levels = () => state.level === "all" ? ["ms","phd"] : [state.level];
+const gw = () => state.grp === "all" ? 1 : GW[state.grp];
+
+function agg(key){ // รวมค่าตามระดับที่เลือก (ถ่วงน้ำหนักตามจำนวนนักศึกษา)
+  const ls = levels(); const tot = ls.reduce((s,l)=>s+BASE[l].students,0);
+  return ls.reduce((s,l)=>s+BASE[l][key]*BASE[l].students/tot,0);
+}
+
+function renderKPIs(){
+  const ls = levels(), w = gw();
+  const students = ls.reduce((s,l)=>s+BASE[l].students,0)*w;
+  const ms = state.level!=="phd" ? BASE.ms.students*w : 0, phd = state.level!=="ms" ? BASE.phd.students*w : 0;
+  const ontime = agg("ontime") + (state.grp==="health"?.03:state.grp==="soc"?-.04:0);
+  const k = [
+    {l:"นักศึกษาปัจจุบัน", v:fmt(students), f: state.level==="all" ? `โท ${fmt(ms)} · เอก ${fmt(phd)}` : "ทุกชั้นปีที่ยังมีสถานภาพ", d:"+2.1%", up:true, i:"👥"},
+    {l:"สำเร็จตามแผนการศึกษา", v:Math.round(ontime*100)+"%", f:"ของรุ่นที่ครบกำหนดแผน", d:"+3.4 จุด", up:true, i:"🎓"},
+    {l:"ระยะเวลาเฉลี่ยถึงจบ", v:agg("years").toFixed(1)+" ปี", f: state.level==="ms"?"แผนปกติ 2 ปี":state.level==="phd"?"แผนปกติ 3–4 ปี":"เฉลี่ยถ่วงน้ำหนักทั้งสองระดับ", d:"−0.2 ปี", up:true, i:"⏱"},
+    {l:"พร้อมเผยแพร่ผลงาน", v:Math.round(agg("pubReady")*100)+"%", f:"ของนักศึกษาขั้นสอบป้องกันขึ้นไป", d:"−1.8 จุด", up:false, i:"📄"}
+  ];
+  document.getElementById("kpis").innerHTML = k.map(x=>`
+    <div class="card kpi"><div class="lbl">${x.l}<span aria-hidden="true">${x.i}</span></div>
+    <div class="val">${x.v}</div>
+    <div class="foot">${x.f} · <span class="delta ${x.up?"up":"down"}">${x.d}</span> จากปีก่อน</div></div>`).join("");
+}
+
+function renderStages(){
+  const w = gw(); let rows = [];
+  if (state.level === "all") {
+    // รวมขั้นที่ชื่อตรงกัน แล้วเรียงตามลำดับของ ป.เอก (ครบกว่า)
+    const map = new Map();
+    BASE.phd.stages.forEach(([n])=>map.set(n.replace("รอตีพิมพ์","รอเผยแพร่"),0));
+    ["ms","phd"].forEach(l=>BASE[l].stages.forEach(([n,v])=>{const k=n.replace("รอตีพิมพ์","รอเผยแพร่");map.set(k,(map.get(k)||0)+v)}));
+    rows = [...map];
+  } else rows = BASE[state.level].stages;
+  const max = Math.max(...rows.map(r=>r[1]));
+  const total = rows.reduce((s,r)=>s+r[1],0);
+  document.getElementById("stages").innerHTML = rows.map(([n,v])=>{
+    const warn = /QE|โครงร่าง/.test(n);
+    return `<div class="stage"><span>${n}</span><div class="bar" role="img" aria-label="${n} ${fmt(v*w)} คน"><i class="${warn?"warn":""}" style="width:${v/max*100}%"></i></div><span class="n">${fmt(v*w)}</span></div>`;
+  }).join("");
+  const stuck = rows.filter(r=>/QE|โครงร่าง/.test(r[0])).reduce((s,r)=>s+r[1],0);
+  document.getElementById("stageNote").textContent =
+    `แถบสีทอง = ขั้นที่มักเป็นคอขวด (${Math.round(stuck/total*100)}% ของนักศึกษาอยู่ในขั้นนี้)`;
+}
+
+function renderChart(){
+  const w = gw(), ls = levels();
+  const S = k => YEARS.map((_,i)=>ls.reduce((s,l)=>s+BASE[l].trend[k][i],0)*w);
+  const series = [["app","#1d4a9b"],["adm","#b8892b"],["grad","#1f7a4d"]].map(([k,c])=>({c,v:S(k)}));
+  const W=520,H=230,P={l:44,r:14,t:14,b:28};
+  const max = Math.max(...series.flatMap(s=>s.v))*1.1;
+  const x = i => P.l + i*(W-P.l-P.r)/(YEARS.length-1);
+  const y = v => H-P.b - v/max*(H-P.t-P.b);
+  let g = "";
+  for (let t=0;t<=4;t++){const v=max*t/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eef1f6"/><text x="${P.l-6}" y="${y(v)+4}" font-size="10.5" fill="#5b6578" text-anchor="end">${fmt(v)}</text>`;}
+  YEARS.forEach((yr,i)=>g+=`<text x="${x(i)}" y="${H-8}" font-size="11" fill="#5b6578" text-anchor="middle">${yr}</text>`);
+  series.forEach((s,si)=>{
+    const d = s.v.map((v,i)=>`${i?"L":"M"}${x(i)},${y(v)}`).join("");
+    if(si===0) g+=`<path d="${d}L${x(4)},${y(0)}L${x(0)},${y(0)}Z" fill="#1d4a9b" opacity=".07"/>`;
+    g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.5"/>`;
+    s.v.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===4?5:3.5}" fill="#fff" stroke="${s.c}" stroke-width="2"><title>${YEARS[i]}: ${fmt(v)} คน</title></circle>`);
+  });
+  const el = document.getElementById("chart");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+  const a = series[0].v, b = series[1].v, c = series[2].v;
+  el.setAttribute("aria-label",`ปี 2569: ผู้สมัคร ${fmt(a[4])} รับเข้า ${fmt(b[4])} สำเร็จการศึกษา ${fmt(c[4])} คน`);
+}
+
+function filtered(){
+  return STUDENTS.filter(s =>
+    (state.level==="all"||s.lv===state.level) && (state.grp==="all"||s.g===state.grp) &&
+    (state.risk==="all"||s.risk===state.risk) &&
+    (!state.q || (s.id+s.prog).toLowerCase().includes(state.q.toLowerCase())));
+}
+
+function renderSignals(){
+  const base = STUDENTS.filter(s=>(state.level==="all"||s.lv===state.level)&&(state.grp==="all"||s.g===state.grp));
+  const over = base.filter(s=>s.yr>s.plan).length;
+  const noProp = base.filter(s=>s.yr>=2 && s.si<= (s.lv==="phd"?2:1)).length;
+  const pub = base.filter(s=>s.pub==="ยังไม่ส่ง").length;
+  const sig = [
+    ["r","!",`${over} รายเกินระยะเวลาตามแผน`,"ควรเร่งติดตามกับอาจารย์ที่ปรึกษา และตรวจระยะเวลาสูงสุดที่ยังคงสถานภาพได้"],
+    ["a","⌛",`${noProp} รายยังไม่ผ่านโครงร่างหลังปีที่ 2`,"คอขวดหลักของ ป.เอก อยู่ที่ QE → โครงร่าง"],
+    ["s","✎",`${pub} รายขั้นท้ายยังไม่ส่งผลงานเผยแพร่`,"เงื่อนไขการเผยแพร่เป็นเหตุจบช้าที่พบบ่อย"]
+  ];
+  document.getElementById("signals").innerHTML = sig.map(([c,i,t,d])=>`<div class="sig"><div class="ic ${c}" aria-hidden="true">${i}</div><div><b>${t}</b><small>${d}</small></div></div>`).join("")
+    + `<p class="cap" style="margin:8px 0 0">จากตัวอย่าง ${base.length} รายในตาราง "นักศึกษาที่ควรติดตาม"</p>`;
+}
+
+function renderQuad(){
+  const ls = levels(), f = state.grp==="all"?1:GW[state.grp];
+  const q = [0,1,2,3].map(i=>Math.max(1,Math.round(ls.reduce((s,l)=>s+BASE[l].quad[i],0)*f)));
+  const lab = [["q1","Growth · จบตามแผน + ผู้สมัครสูง","ขยายรับ / ทุนเพิ่ม"],["q2","Repositioning · ผู้สมัครสูง แต่จบช้า","ปรับระบบที่ปรึกษา / QE"],
+               ["q3","Revitalize · จบดี แต่ผู้สมัครน้อย","ทบทวนการประชาสัมพันธ์ / ทุน"],["q4","Redesign · ผู้สมัครน้อย + จบช้า","ทบทวนหลักสูตร"]];
+  document.getElementById("quad").innerHTML = q.map((n,i)=>`<div class="q ${lab[i][0]}"><b>${n}</b><span>${lab[i][1]}</span><small>${lab[i][2]}</small></div>`).join("")
+    + `<p class="cap" style="grid-column:1/-1;margin:4px 0 0">รวม ${q.reduce((a,b)=>a+b,0)} หลักสูตร · ใช้เพื่อชวนตั้งคำถาม ไม่ใช่ตัดสินหลักสูตร</p>`;
+}
+
+function renderPubs(){
+  const base = STUDENTS.filter(s=>s.pub!=="—"&&(state.level==="all"||s.lv===state.level)&&(state.grp==="all"||s.g===state.grp));
+  const n = k => base.filter(s=>s.pub===k).length;
+  const rows = [["ผ่านเงื่อนไขแล้ว","ผ่านแล้ว","t-g"],["รอตอบรับจากวารสาร/ที่ประชุม","รอตอบรับ","t-a"],["ยังไม่ส่งผลงาน","ยังไม่ส่ง","t-r"]];
+  const tot = Math.max(1,base.length);
+  document.getElementById("pubs").innerHTML = rows.map(([l,k,c])=>`<div class="adv"><div class="top"><span>${l}</span><span class="tag ${c}">${n(k)} ราย · ${Math.round(n(k)/tot*100)}%</span></div><div class="meter"><i style="width:${n(k)/tot*100}%;background:var(--${c==="t-g"?"green":c==="t-a"?"gold":"red"})"></i></div></div>`).join("")
+    + `<p class="cap" style="margin:10px 0 0">${state.level==="ms"?"ป.โท แผน ก: เผยแพร่ในวารสารหรือรายงานสืบเนื่องการประชุมวิชาการ":state.level==="phd"?"ป.เอก: ตีพิมพ์ในวารสารระดับชาติ/นานาชาติที่ยอมรับ":"เกณฑ์ต่างกันตามระดับ — เลือก ป.โท หรือ ป.เอก เพื่อดูรายละเอียด"}</p>`;
+}
+
+function renderAdvisors(){
+  const LIMIT = 5; // เกณฑ์ตัวอย่าง — ปรับตามประกาศที่ใช้จริง
+  const data = {all:[["ภาควิชา A",6.2],["ภาควิชา B",4.8],["ภาควิชา C",3.9],["ภาควิชา D",2.6]],
+    health:[["ภาควิชา A",6.2],["ภาควิชา E",4.4]], sci:[["ภาควิชา B",4.8],["ภาควิชา F",5.4]], soc:[["ภาควิชา C",3.9],["ภาควิชา D",2.6]]}[state.grp];
+  const lvF = state.level==="ms"?.65:state.level==="phd"?.45:1;
+  document.getElementById("advisors").innerHTML = data.map(([n,v])=>{v=+(v*lvF).toFixed(1);const over=v>LIMIT;
+    return `<div class="adv"><div class="top"><span>${n}</span><span class="tag ${over?"t-r":"t-s"}">${v} คน/อาจารย์${over?" · เกินเกณฑ์":""}</span></div>
+    <div class="meter" role="img" aria-label="${n} ${v} คนต่ออาจารย์"><i class="${over?"over":""}" style="width:${Math.min(100,v/8*100)}%"></i><span style="position:absolute;left:${LIMIT/8*100}%;top:-2px;bottom:-2px;border-left:2px dashed #1b2437"></span></div></div>`}).join("")
+    + `<p class="cap" style="margin:10px 0 0">ค่าเฉลี่ย ${agg("ratio").toFixed(1)} คนต่ออาจารย์ · เกณฑ์ตัวอย่าง ${LIMIT} คน</p>`;
+}
+
+function renderTable(){
+  const order = {r:0,a:1,g:2};
+  const rows = filtered().sort((a,b)=>order[a.risk]-order[b.risk]||b.yr-a.yr);
+  const tag = {r:["t-r","ความเสี่ยงสูง"],a:["t-a","ติดตาม"],g:["t-g","ตามแผน"]};
+  const next = s => s.risk==="r" ? (s.yr>s.plan+2?"ตรวจสอบระยะเวลาสูงสุด/ขยายเวลา":"นัดประชุมกับที่ปรึกษาภายใน 30 วัน")
+                : s.pub==="ยังไม่ส่ง" ? "วางแผนส่งผลงานเผยแพร่" : s.risk==="a" ? "ติดตามความก้าวหน้ารายภาค" : "—";
+  const shown = rows.slice(0,12);
+  document.getElementById("tbody").innerHTML = shown.length ? shown.map(s=>`<tr>
+    <td><b>${s.id}</b><small>${s.prog}</small></td><td>${s.lv==="ms"?"ป.โท":"ป.เอก"}</td>
+    <td>${s.yr} <small>แผน ${s.plan} ปี</small></td><td>${s.stage}</td><td>${s.pub}</td>
+    <td><span class="tag ${tag[s.risk][0]}">${tag[s.risk][1]}</span></td><td>${next(s)}</td></tr>`).join("")
+    : `<tr><td colspan="7" class="empty">ไม่พบรายการตามเงื่อนไข</td></tr>`;
+  document.getElementById("tblCount").textContent = `แสดง ${shown.length} จาก ${rows.length} รายการ (ข้อมูลสมมติ)`;
+}
+
+function renderAll(){
+  const lvTxt = {all:"ทุกระดับ",ms:"ปริญญาโท",phd:"ปริญญาเอก"}[state.level];
+  document.getElementById("scopeTxt").textContent = `${lvTxt} · ${state.grp==="all"?"3 กลุ่มสาขา":GROUPS[state.grp]}`;
+  renderKPIs(); renderStages(); renderChart(); renderSignals(); renderQuad(); renderPubs(); renderAdvisors(); renderTable();
+}
+
+document.getElementById("levelSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  state.level = b.dataset.level;
+  document.querySelectorAll("#levelSeg button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  renderAll();
+});
+document.getElementById("grp").onchange = e=>{state.grp=e.target.value;renderAll();};
+document.getElementById("q").oninput = e=>{state.q=e.target.value.trim();renderTable();};
+document.getElementById("risk").onchange = e=>{state.risk=e.target.value;renderTable();};
+document.getElementById("howBtn").onclick = e=>{const m=document.getElementById("howMore");m.hidden=!m.hidden;e.currentTarget.setAttribute("aria-expanded",!m.hidden);};
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nav a").forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","page");}));
+renderAll();
+</script>
+</body>
+</html>
